@@ -1,0 +1,142 @@
+                                                                       <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Galentine 💖</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(135deg, #ffe6f0, #e6d9ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    .card {
+      background: white;
+      padding: 35px;
+      border-radius: 25px;
+      width: 330px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+      animation: pop 0.6s ease;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    h1 {
+      color: #ff5c8a;
+    }
+
+    p {
+      font-size: 16px;
+      color: #555;
+    }
+
+    button {
+      padding: 12px 22px;
+      margin: 12px 8px;
+      border-radius: 30px;
+      border: none;
+      font-size: 15px;
+      cursor: pointer;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    .yes {
+      background: #ff5c8a;
+      color: white;
+    }
+
+    .no {
+      background: #f1f1f1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="slide">
+    <h1>Hey bbg 💕</h1>
+    <p>I made this tiny little thing just for you 🥹</p>
+    <button class="yes" onclick="nextSlide()">Next ➝</button>
+  </div>
+
+  <script>
+    let slideNumber = 0;
+
+    function nextSlide() {
+      slideNumber++;
+      const slide = document.getElementById("slide");
+
+      if (slideNumber === 1) {
+        slide.innerHTML = `
+          <h1>Dear bbg 💖</h1>
+          <p>You make everything feel the best for me.</p>
+          <button class="yes" onclick="nextSlide()">Next ➝</button>
+        `;
+      }
+
+      else if (slideNumber === 2) {
+        slide.innerHTML = `
+          <h1>Just so you know 🫶</h1>
+          <p>I’m always here for you — no matter what.</p>
+          <button class="yes" onclick="nextSlide()">Next ➝</button>
+        `;
+      }
+
+      else if (slideNumber === 3) {
+        slide.innerHTML = `
+          <h1>Okay bbg… 💌</h1>
+          <p>Will you be my Galentine?</p>
+          <button class="yes" onclick="yesClicked()">YES 💕</button>
+          <button class="no" onclick="noClicked()">NO 🙄</button>
+        `;
+      }
+    }
+
+    function noClicked() {
+      const slide = document.getElementById("slide");
+      slide.innerHTML = `
+        <h1>Excuse me?? 😤</h1>
+        <p>No is not allowed. Try again, bbg.</p>
+        <button class="yes" onclick="nextSlide()">Okay 😭</button>
+      `;
+      slideNumber = 2;
+    }
+
+    function yesClicked() {
+      const slide = document.getElementById("slide");
+      slide.innerHTML = `
+        <h1>YAYYYY 🥹💖</h1>
+        <p>
+          You just made me so happy.<br>
+          Best Galentine ever 💅
+        </p>
+        <button class="yes" onclick="thankYou()">Next ➝</button>
+      `;
+    }
+
+    function thankYou() {
+      const slide = document.getElementById("slide");
+      slide.innerHTML = `
+        <h1>Thank you, bbg 🥺💗</h1>
+        <p>
+          Thank you for everything.<br>
+          For the laughs, the support,<br>
+          and for choosing me 🫶<br><br>
+          Always us 💕
+        </p>
+      `;
+    }
+  </script>
+
+</body>
+</html>
